@@ -9,16 +9,42 @@ require_once("koneksi.php");
 // P12: Memeriksa metode pengiriman formulir.
 $errors = [];
 
+
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    $nama = trim((string) ($_POST["nama"] ?? ""));
-    $email = trim((string) ($_POST["email"] ?? ""));
-    $semesterForm = (int) ($_POST["semester"] ?? 0);
-    $tanggal = trim((string) ($_POST["tanggal"] ?? ""));
-    $jenisPesan = trim((string) ($_POST["jenis_pesan"] ?? ""));
+    // Mengambil dan menormalisasi data formulir.
+    $nama = is_string($_POST["nama"] ?? null)
+        ? trim($_POST["nama"])
+        : "";
+
+    $email = is_string($_POST["email"] ?? null)
+        ? trim($_POST["email"])
+        : "";
+
+    $semesterForm = is_string($_POST["semester"] ?? null)
+        ? trim($_POST["semester"])
+        : "";
+
+    $tanggal = is_string($_POST["tanggal"] ?? null)
+        ? trim($_POST["tanggal"])
+        : "";
+
+    $jenisPesan = is_string($_POST["jenis_pesan"] ?? null)
+        ? trim($_POST["jenis_pesan"])
+        : "";
+
     $minat = $_POST["minat"] ?? [];
-    $prodi = trim((string) ($_POST["prodi"] ?? ""));
-    $pesan = trim((string) ($_POST["pesan"] ?? ""));
+
+    $prodi = is_string($_POST["prodi"] ?? null)
+        ? trim($_POST["prodi"])
+        : "";
+
+    $pesan = is_string($_POST["pesan"] ?? null)
+        ? trim($_POST["pesan"])
+        : "";
+
+    // Mengubah semester menjadi integer.
+    $semesterForm = (int) $semesterForm;
 
     // Mengubah checkbox menjadi satu teks.
     if (!is_array($minat)) {
@@ -26,6 +52,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
     $minatText = implode(", ", $minat);
+
+    // Lanjutkan kode INSERT milikmu di sini.
 
     // Menyimpan data menggunakan perintah INSERT.
     $sqlInsert = "INSERT INTO tbl_kontak_2622500007
