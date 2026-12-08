@@ -33,8 +33,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         ? trim($_POST["jenis_pesan"])
         : "";
 
-    $minat = $_POST["minat"] ?? [];
-
     $prodi = is_string($_POST["prodi"] ?? null)
         ? trim($_POST["prodi"])
         : "";
@@ -43,15 +41,31 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         ? trim($_POST["pesan"])
         : "";
 
+    // D5: Mengambil data checkbox.
+$minatInput = $_POST["minat"] ?? [];
+$minatValid = [];
+
+if (is_array($minatInput)) {
+    foreach ($minatInput as $pilihan) {
+        if (
+            is_string($pilihan) &&
+            in_array($pilihan, ["HTML", "CSS"], true)
+        ) {
+            $minatValid[] = $pilihan;
+        }
+    }
+}
+
+// Validasi topik yang diminati.
+if (count($minatValid) === 0) {
+    $errors[] = "Pilih minimal satu topik yang diminati.";
+}
+
+// Menggabungkan pilihan menjadi satu teks.
+$minatText = implode(", ", $minatValid);
+
     // Mengubah semester menjadi integer.
     $semesterForm = (int) $semesterForm;
-
-    // Mengubah checkbox menjadi satu teks.
-    if (!is_array($minat)) {
-        $minat = [];
-    }
-
-    $minatText = implode(", ", $minat);
 
     // Validasi nama. 
 if (strlen($nama) < 3 || strlen($nama) > 50) { 
