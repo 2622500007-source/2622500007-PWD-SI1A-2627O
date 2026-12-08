@@ -1,10 +1,14 @@
-
 <?php
+// P12: Mengaktifkan session.
+session_start();
+
 // Memanggil fungsi dan koneksi database.
 require_once("fungsi.php");
 require_once("koneksi.php");
 
-// P11: Menyimpan data formulir ke database.
+// P12: Memeriksa metode pengiriman formulir.
+$errors = [];
+
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $nama = trim((string) ($_POST["nama"] ?? ""));
@@ -303,73 +307,35 @@ Anda" required></textarea>
  
     <article id="hasilKontak" class="submission-result" aria-live="polite">
     <h3>Data Kontak dari Database</h3>
-    <?php if (count($dataKontak) > 0): ?> 
-    <?php foreach ($dataKontak as $data): ?> 
-    <section> 
-      <!-- Data kontak ditampilkan di sini. --> 
-      <p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p> 
-      <p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p> 
-      <p><strong>Email:</strong> <?= bersihkan($data["email"]); ?></p> 
-      <p><strong>Semester:</strong> <?= bersihkan($data["semester"]); ?></p> 
-      <p><strong>Tanggal Kunjungan:</strong> <?= bersihkan($data["tanggal"]); ?></p> 
-      <p><strong>Jenis Pesan:</strong> <?= bersihkan($data["jenis_pesan"]); ?></p> 
-      <p><strong>Topik yang Diminati:</strong> <?= bersihkan($data["minat"]); ?></p> 
-      <p><strong>Program Studi:</strong> <?= bersihkan($data["prodi"]); ?></p> 
-      <p><strong>Pesan:</strong> <?= nl2br(bersihkan($data["pesan"])); ?></p>  
-    </section> 
-    <?php endforeach; ?>
-    <?php else: ?> 
-<p>Belum ada data kontak yang tersimpan.</p> 
-<?php endif; ?> 
-</section>
 
     <?php if (count($dataKontak) > 0): ?>
 
-        <?php foreach ($dataKontak as $kontak): ?>
+        <?php foreach ($dataKontak as $data): ?>
 
-            <div class="contact-item">
-                <p><strong>Nama Lengkap:</strong>
-                    <?= bersihkan($kontak["nama"]); ?>
-                </p>
+            <section>
+                <p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p>
+                <p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p>
+                <p><strong>Email:</strong> <?= bersihkan($data["email"]); ?></p>
+                <p><strong>Semester:</strong> <?= bersihkan($data["semester"]); ?></p>
+                <p><strong>Tanggal Kunjungan:</strong> <?= bersihkan($data["tanggal"]); ?></p>
+                <p><strong>Jenis Pesan:</strong> <?= bersihkan($data["jenis_pesan"]); ?></p>
+                <p><strong>Topik yang Diminati:</strong> <?= bersihkan($data["minat"]); ?></p>
+                <p><strong>Program Studi:</strong> <?= bersihkan($data["prodi"]); ?></p>
+                <p><strong>Pesan:</strong> <?= nl2br(bersihkan($data["pesan"])); ?></p>
+            </section>
 
-                <p><strong>Email:</strong>
-                    <?= bersihkan($kontak["email"]); ?>
-                </p>
-
-                <p><strong>Semester:</strong>
-                    <?= bersihkan($kontak["semester"]); ?>
-                </p>
-
-                <p><strong>Tanggal Kunjungan:</strong>
-                    <?= bersihkan($kontak["tanggal"]); ?>
-                </p>
-
-                <p><strong>Jenis Pesan:</strong>
-                    <?= bersihkan($kontak["jenis_pesan"]); ?>
-                </p>
-
-                <p><strong>Topik yang Diminati:</strong>
-                    <?= bersihkan($kontak["minat"]); ?>
-                </p>
-
-                <p><strong>Program Studi:</strong>
-                    <?= bersihkan($kontak["prodi"]); ?>
-                </p>
-
-                <p><strong>Pesan:</strong>
-                    <?= nl2br(bersihkan($kontak["pesan"])); ?>
-                </p>
-            </div>
             <hr />
-    <?php endforeach; ?>
-    <?php else: ?>
-        <p>Belum ada data kontak yang tersimpan.</p>
-    <?php endif; ?>
-</article>
 
-    </section> 
-  </main> 
- 
+        <?php endforeach; ?>
+
+    <?php else: ?>
+
+        <p>Belum ada data kontak yang tersimpan.</p>
+
+    <?php endif; ?>
+</article> 
+</section>
+</main>
   <footer> 
     <p>&copy; <?= date("Y"); ?> <?= bersihkan($namaMahasiswa); ?> [<?= bersihkan($nim); ?>]</p> 
   </footer> 
