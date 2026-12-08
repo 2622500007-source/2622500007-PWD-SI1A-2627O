@@ -53,7 +53,51 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $minatText = implode(", ", $minat);
 
-    // Lanjutkan kode INSERT milikmu di sini.
+    // Validasi nama. 
+if (strlen($nama) < 3 || strlen($nama) > 50) { 
+  $errors[] = "Nama harus diisi 3 sampai 50 karakter."; 
+}
+
+// Validasi email. 
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) { 
+$errors[] = "Alamat email tidak valid."; 
+}
+
+// Validasi semester. 
+$semesterValid = filter_var($semesterForm, FILTER_VALIDATE_INT); 
+if ($semesterValid === false || $semesterValid < 1 || $semesterValid > 14) { 
+$errors[] = "Semester harus berupa angka 1 sampai 14."; 
+}
+
+// Validasi tanggal. 
+$tanggalValid = false; 
+if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggal)) { 
+$bagianTanggal = explode("-", $tanggal); 
+$tanggalValid = checkdate( 
+(int) $bagianTanggal[1], 
+(int) $bagianTanggal[2], 
+(int) $bagianTanggal[0] 
+); 
+} 
+if (!$tanggalValid) { 
+$errors[] = "Tanggal kunjungan tidak valid."; 
+}
+
+// Validasi jenis pesan. 
+if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) { 
+$errors[] = "Jenis pesan tidak valid."; 
+}
+
+// Validasi program studi. 
+if (!in_array($prodi, ["SI", "TI"], true)) { 
+$errors[] = "Program studi tidak valid."; 
+}
+
+if ($pesan === "" || strlen($pesan) > 300) { 
+$errors[] = "Pesan harus diisi dan maksimal 300 karakter."; 
+}
+
+if (empty($errors)) {
 
     // Menyimpan data menggunakan perintah INSERT.
     $sqlInsert = "INSERT INTO tbl_kontak_2622500007
@@ -85,6 +129,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } else {
         die("Penyimpanan data gagal: " . mysqli_stmt_error($stmt));
     }
+}
 }
 
 // P11: Mengambil data kontak dari database menggunakan SELECT.
