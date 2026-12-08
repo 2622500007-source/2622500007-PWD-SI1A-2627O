@@ -10,3 +10,4 @@
 - mengolah dan memvalidasi pilihan checkbox P12
 - menguji validasi dan normalisasi data formulir P12
 - menentukan kueri INSERT data kontak P12
+- menyiapkan statement INSERT menggunakan mysqli_prepare
