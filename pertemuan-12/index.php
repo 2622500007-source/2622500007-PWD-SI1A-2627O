@@ -118,11 +118,10 @@ if (empty($errors)) {
         (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
-    $stmt = mysqli_prepare($koneksi, $sqlInsert);
+    
+$stmt = mysqli_prepare($koneksi, $sqlInsert);
 
-    if (!$stmt) {
-        die("Persiapan kueri INSERT gagal.");
-    }
+if ($stmt) {
 
     mysqli_stmt_bind_param(
         $stmt,
@@ -138,11 +137,32 @@ if (empty($errors)) {
     );
 
     if (mysqli_stmt_execute($stmt)) {
+
+        mysqli_stmt_close($stmt);
         header("Location: index.php#contact");
         exit;
+
     } else {
-        die("Penyimpanan data gagal: " . mysqli_stmt_error($stmt));
+
+        $_SESSION["form_errors"] = [
+            "Penyimpanan data gagal: " . mysqli_stmt_error($stmt)
+        ];
+
+        mysqli_stmt_close($stmt);
+
+        $_SESSION["old_input"] = $oldInput;
+        unset($_SESSION["status_validasi"]);
     }
+
+} else {
+
+    $_SESSION["form_errors"] = [
+        "Kueri penyimpanan data gagal disiapkan: " . mysqli_error($koneksi)
+    ];
+
+    $_SESSION["old_input"] = $oldInput;
+    unset($_SESSION["status_validasi"]);
+}
 }
 }
 
