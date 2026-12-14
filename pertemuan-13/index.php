@@ -489,6 +489,9 @@ bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahu
       </p>
     
 <?php if ($tampilkanFormulir): ?>
+  <h3>
+    <?= $modeEdit ? "Formulir Edit Data Kontak" : "Formulir Tambah Data Kontak" ?>
+  </h3>
 <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
     <?= !$modeEdit ? 'data-validation="contact"' : '' ?>
     action="index.php" method="post" novalidate
@@ -593,7 +596,7 @@ bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahu
 
         <?php foreach ($dataKontak as $data): ?>
 
-            <section>
+            <section class="contact-card">
                 <p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p>
                 <!-- P13: Tautan Edit berdasarkan primary key. -->
                 <p>
