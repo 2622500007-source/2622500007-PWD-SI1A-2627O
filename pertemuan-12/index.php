@@ -136,32 +136,28 @@ if ($stmt) {
         $pesan
     );
 
-    if (mysqli_stmt_execute($stmt)) {
+    
+if (mysqli_stmt_execute($stmt)) {
 
-        mysqli_stmt_close($stmt);
-        header("Location: index.php#contact");
-        exit;
+    // E.4: Menyimpan status keberhasilan.
+    $_SESSION["status_validasi"] = "Data berhasil disimpan ke database.";
 
-    } else {
-
-        $_SESSION["form_errors"] = [
-            "Penyimpanan data gagal: " . mysqli_stmt_error($stmt)
-        ];
-
-        mysqli_stmt_close($stmt);
-
-        $_SESSION["old_input"] = $oldInput;
-        unset($_SESSION["status_validasi"]);
-    }
+    unset($_SESSION["form_errors"]);
+    unset($_SESSION["old_input"]);
 
 } else {
 
+    // Menyimpan pesan kegagalan.
     $_SESSION["form_errors"] = [
-        "Kueri penyimpanan data gagal disiapkan: " . mysqli_error($koneksi)
+        "Penyimpanan data gagal: " . mysqli_stmt_error($stmt)
     ];
 
     $_SESSION["old_input"] = $oldInput;
     unset($_SESSION["status_validasi"]);
+}
+
+// E.5: Menutup statement setelah pemeriksaan hasil eksekusi.
+mysqli_stmt_close($stmt);
 }
 }
 }
