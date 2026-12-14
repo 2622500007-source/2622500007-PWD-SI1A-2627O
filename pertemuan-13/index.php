@@ -303,6 +303,9 @@ if ($idValid === false) {
 $modeEdit = isset($_GET["id"]);
 $recordDitemukan = ($dataEdit !== null);
 
+// H.2: Menentukan kondisi formulir dapat ditampilkan.
+$tampilkanFormulir = !$modeEdit || $recordDitemukan;
+
 // Menentukan sumber nilai awal formulir.
 $nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
 
@@ -485,7 +488,7 @@ bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahu
         <a target="_blank" href="https://github.com/<?= bersihkan(PROFIL_GITHUB); ?>">profil GitHub saya</a>. 
       </p>
     
-
+<?php if ($tampilkanFormulir): ?>
 <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
     <?= !$modeEdit ? 'data-validation="contact"' : '' ?>
     action="index.php" method="post" novalidate
@@ -577,6 +580,7 @@ bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahu
 
     <p class="form-feedback" data-form-feedback aria-live="polite"></p>
 </form>
+<?php endif; ?>
 
     <?php if (isset($_GET["id"])): ?>
       <p><?= bersihkan($pesanEdit); ?></p>
