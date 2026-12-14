@@ -299,6 +299,18 @@ if ($idValid === false) {
 }
 }
 
+// G.1: Menentukan mode formulir dan status record.
+$modeEdit = isset($_GET["id"]);
+$recordDitemukan = ($dataEdit !== null);
+
+// Menentukan sumber nilai awal formulir.
+$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
+
+// G.2: Mengubah data minat dari database menjadi larik.
+$minatForm = $recordDitemukan
+    ? array_map("trim", explode(",", $dataEdit["minat"]))
+    : ($oldInput["minat"] ?? []);
+
 // Bagian 2: Operator
 $batasSemester = 8;
 $sisaSemester = $batasSemester - $semester;
@@ -478,8 +490,21 @@ saya</a>.
 method="post" novalidate> 
         <div class="form-group"> 
           <label for="nama">Nama Lengkap</label><br /> 
-          <input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama 
-lengkap" minlength="3" maxlength="50" required /> 
+        <input class="input-form" type="text" id="nama" name="nama"
+          value="<?= bersihkan($nilaiForm["nama"] ?? "") ?>"
+          placeholder="Masukkan nama lengkap" minlength="3" maxlength="50" 
+        required />
+        <input class="input-form" type="email" id="email" name="email"
+          value="<?= bersihkan($nilaiForm["email"] ?? "") ?>"
+          placeholder="nama@email.com" 
+        required />
+        <input class="input-form" type="number" id="semester" name="semester"
+          value="<?= bersihkan($nilaiForm["semester"] ?? "") ?>"
+          min="1" max="14" 
+        required />
+        <input class="input-form" type="date" id="tanggal" name="tanggal"
+          value="<?= bersihkan($nilaiForm["tanggal"] ?? "") ?>"
+        required />
         </div> 
  
         <div class="form-group"> 
@@ -525,9 +550,10 @@ required />
         </div> 
  
         <div class="form-group"> 
-          <label for="pesan">Pesan</label><br /> 
-          <textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan 
-Anda" required></textarea> 
+          <label for="pesan">Pesan</label><br />
+          <textarea class="input-form" id="pesan" name="pesan" maxlength="300" 
+          placeholder="Tulis pesan Anda" required><?= bersihkan($nilaiForm["pesan"] ?? "") ?>
+        </textarea>
         </div> 
  
         <button type="submit">Kirim</button> 
