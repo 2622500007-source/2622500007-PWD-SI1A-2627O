@@ -233,6 +233,19 @@ $catatanTambahan = null;
 const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
 const PROFIL_GITHUB = "satpamal";
 
+// P13: Menerima dan memvalidasi ID record melalui GET.
+$pesanEdit = "";
+$dataEdit = null;
+
+if (isset($_GET["id"])) {
+
+    // Memastikan parameter ID berupa teks.
+    $idInput = is_string($_GET["id"])
+        ? trim($_GET["id"])
+        : "";
+
+}
+
 // Bagian 2: Operator
 $batasSemester = 8;
 $sisaSemester = $batasSemester - $semester;
@@ -478,6 +491,12 @@ Anda" required></textarea>
 
             <section>
                 <p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p>
+                <!-- P13: Tautan Edit berdasarkan primary key. -->
+                <p>
+                  <a href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">
+                  Edit
+                  </a>
+                </p>
                 <p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p>
                 <p><strong>Email:</strong> <?= bersihkan($data["email"]); ?></p>
                 <p><strong>Semester:</strong> <?= bersihkan($data["semester"]); ?></p>

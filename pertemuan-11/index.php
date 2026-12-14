@@ -83,6 +83,19 @@ $catatanTambahan = null;
 const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
 const PROFIL_GITHUB = "satpamal";
 
+// P13: Menerima dan memvalidasi ID record melalui GET.
+$pesanEdit = "";
+$dataEdit = null;
+
+if (isset($_GET["id"])) {
+
+    // Memastikan parameter ID berupa teks.
+    $idInput = is_string($_GET["id"])
+        ? trim($_GET["id"])
+        : "";
+
+}
+
 // Bagian 2: Operator
 $batasSemester = 8;
 $sisaSemester = $batasSemester - $semester;

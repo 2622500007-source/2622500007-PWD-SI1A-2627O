@@ -72,3 +72,24 @@ Hasil pemeriksaan:
 - Record kontak tersedia: Ya
 
 Catatan: [Tidak ada] 
+
+## D.3 Pengujian Tautan Edit dan Pengiriman Primary Key 
+ 
+**Hasil pemeriksaan tautan Edit:** 
+ 
+| ID Record | Tautan Edit | Parameter ID pada URL | Hasil | 
+|---|---|---|---| 
+| 1 | Dipilih | `id=1` | [Sesuai] | 
+
+**Contoh URL yang dihasilkan:** 
+ - Record ID 1: `index.php?id=1#contact`  
+ 
+**Catatan hasil pengujian:** 
+ 
+Pengujian tautan Edit berhasil dilakukan pada data kontak yang tersedia. Ketika tautan Edit dipilih, parameter ID pada URL berhasil menampilkan identitas record sesuai dengan data yang dipilih. Pengujian pada record dengan ID 1 menghasilkan parameter URL yang berbeda sesuai primary key masing-masing. Tampilan browser juga berhasil diarahkan ke bagian formulir Kontak menggunakan fragment #contact.
+ 
+**Status pengujian:** [Berhasil] 
+ 
+**Catatan kendala:** 
+ 
+[Tidak ada] 
