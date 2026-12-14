@@ -485,11 +485,12 @@ bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahu
         <a target="_blank" href="https://github.com/<?= bersihkan(PROFIL_GITHUB); ?>">profil GitHub 
 saya</a>. 
       </p> 
- 
-      <form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" 
-method="post" novalidate> 
-        <div class="form-group"> 
-          <label for="nama">Nama Lengkap</label><br /> 
+      <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
+      <?= !$modeEdit ? 'data-validation="contact"' : '' ?>
+      action="index.php" method="post" novalidate
+      <?= $modeEdit ? 'onsubmit="return false;"' : '' ?>>
+      <div class="form-group"> 
+        <label for="nama">Nama Lengkap</label><br /> 
         <input class="input-form" type="text" id="nama" name="nama"
           value="<?= bersihkan($nilaiForm["nama"] ?? "") ?>"
           placeholder="Masukkan nama lengkap" minlength="3" maxlength="50" 
@@ -569,10 +570,18 @@ required />
         </textarea>
         </div> 
  
-        <button type="submit">Kirim</button> 
-        <button type="reset">Batal</button> 
-        <p class="form-feedback" data-form-feedback aria-live="polite"></p>
-         </form> 
+    <?php if ($modeEdit): ?>
+    <p>
+        Formulir edit sedang dalam tahap penyajian data.
+        Penyimpanan perubahan akan diterapkan pada P14.
+    </p>
+    <?php else: ?>
+    <button type="submit">Kirim</button>
+    <button type="reset">Batal</button>
+    <?php endif; ?>
+
+    <p class="form-feedback" data-form-feedback aria-live="polite"></p>
+  </form> 
 
     <?php if (isset($_GET["id"])): ?>
       <p><?= bersihkan($pesanEdit); ?></p>

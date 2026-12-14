@@ -263,5 +263,35 @@ Pada formulir tambah, mekanisme old input juga tetap dapat digunakan untuk mempe
  
 **Catatan kendala:** 
  
+[Tidak ada]
+
+## G.5 Pengujian Mode Formulir Tambah dan Edit 
+
+### 1. Mode Tambah 
+- Tombol Kirim: [Ditampilkan] 
+- Tombol Batal: [Ditampilkan] 
+- Validasi JavaScript: [Berfungsi] 
+
+### 2. Mode Edit 
+- Data awal formulir: [Sesuai] 
+- Tombol Kirim: [Tidak Ditampilkan] 
+- Tombol Batal: [Tidak Ditampilkan] 
+- Keterangan penyimpanan perubahan P14: [Ditampilkan] 
+- Pengiriman formulir edit: [Dicegah] 
+
+**Catatan hasil pengujian:** 
+Pengujian dilakukan untuk memastikan formulir dapat membedakan mode tambah dan mode edit. Pada mode tambah, tombol Kirim dan Batal tetap ditampilkan serta validasi JavaScript tetap berfungsi seperti pada P12.
+
+Pada mode edit, formulir menampilkan data awal sesuai dengan record yang dipilih. Tombol Kirim dan Batal tidak ditampilkan, serta terdapat keterangan bahwa penyimpanan perubahan akan diterapkan pada P14. Pengiriman formulir edit juga dicegah sehingga formulir hanya digunakan untuk menampilkan data awal.
+
+Dengan demikian, fungsionalitas formulir tambah tetap dipertahankan, sedangkan formulir edit mengikuti batas implementasi P13.
+
+**Batas implementasi P13:** 
+Formulir edit belum memiliki mekanisme penyimpanan perubahan. Operasi UPDATE akan dikembangkan 
+pada P14. 
+
+**Status pengujian:** [Berhasil] 
+
+**Catatan kendala:** 
 [Tidak ada] 
 
