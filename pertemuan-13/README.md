@@ -55,3 +55,20 @@ Layanan Apache dan MySQL pada Laragon berhasil dijalankan. Aplikasi P13 berhasil
 **Catatan kendala:** 
  
 [Tidak ada.] 
+
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak 
+- Nama basis data: db_pwd_2622500007
+- Nama tabel: tbl_kontak_2622500007 
+- Atribut primary key: id 
+- Tipe data id: INT 
+- AUTO_INCREMENT: Ya 
+- Jumlah record saat pemeriksaan: 2 Record, 1 sudah di hapus 
+- Record yang tersedia untuk pengujian: ID 1 
+
+Hasil pemeriksaan: 
+- Basis data tersedia: Ya
+- Tabel kontak tersedia: Ya 
+- Primary key dan AUTO_INCREMENT sesuai: Ya
+- Record kontak tersedia: Ya
+
+Catatan: [Tidak ada] 
