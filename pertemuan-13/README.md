@@ -229,5 +229,39 @@ Pada elemen input, nilai awal ditampilkan melalui atribut value, sedangkan pada 
  
 **Catatan kendala:** 
  
+[Tidak ada]
+
+## G.4 Pengujian Prefill Radio, Checkbox, dan Select 
+ 
+**Data pilihan pada record yang diuji:** 
+ - ID record: [1] 
+ - Jenis pesan: [Saran] 
+ - Minat: [HTML/CSS] 
+ - Program studi: [SI] 
+ 
+**Hasil pemeriksaan formulir edit:** 
+ 
+| Elemen               | Data pada record        | Hasil tampilan        | 
+| -------------------- | ----------------------- | --------------------- | 
+| Radio jenis pesan    | [Nilai record]          | [Sesuai]              | 
+| Checkbox HTML        | [Dipilih/Tidak dipilih] | [Sesuai]              | 
+| Checkbox CSS         | [Dipilih/Tidak dipilih] | [Sesuai]              | 
+| Select program studi | [Nilai record]          | [Sesuai]              | 
+ 
+**Pemeriksaan formulir tambah:** 
+ - Radio jenis pesan: [Sesuai] 
+ - Checkbox minat: [Sesuai] 
+ - Select program studi: [Sesuai] 
+ 
+**Catatan hasil pengujian:** 
+ 
+Pengujian dilakukan untuk memastikan pilihan radio, checkbox, dan select pada formulir edit dapat menampilkan nilai sesuai dengan data yang tersimpan di database. Hasil pemeriksaan menunjukkan bahwa pilihan jenis pesan, topik minat, dan program studi ditampilkan sesuai dengan data record yang dipilih.
+
+Pada formulir tambah, mekanisme old input juga tetap dapat digunakan untuk mempertahankan pilihan sebelumnya apabila terjadi kesalahan validasi. Dengan demikian, penerapan prefill pada formulir edit tidak mengganggu fungsionalitas formulir tambah.
+ 
+**Status pengujian:** [Berhasil] 
+ 
+**Catatan kendala:** 
+ 
 [Tidak ada] 
 

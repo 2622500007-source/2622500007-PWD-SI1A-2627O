@@ -526,28 +526,41 @@ required />
  
         <div class="form-group"> 
           <p>Jenis Pesan</p> 
-          <input type="radio" id="pertanyaan" name="jenis_pesan" value="pertanyaan" required /> 
-          <label for="pertanyaan">Pertanyaan</label> 
-          <input type="radio" id="saran" name="jenis_pesan" value="saran" /> 
-          <label for="saran">Saran</label> 
+         <input type="radio" id="pertanyaan" name="jenis_pesan" value="pertanyaan" 
+         <?= ($nilaiForm["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : "" ?> required />
+         <label for="pertanyaan">Pertanyaan</label>
+
+        <input type="radio" id="saran" name="jenis_pesan" value="saran"
+        <?= ($nilaiForm["jenis_pesan"] ?? "") === "saran" ? "checked" : "" ?> />
+        <label for="saran">Saran</label> 
         </div> 
  
         <div class="form-group"> 
           <p>Topik yang Diminati</p> 
-          <input type="checkbox" id="minat-html" name="minat[]" value="HTML" /> 
-          <label for="minat-html">HTML</label> 
-          <input type="checkbox" id="minat-css" name="minat[]" value="CSS" /> 
-          <label for="minat-css">CSS</label> 
+       <input type="checkbox" id="minat-html" name="minat[]" value="HTML"
+       <?= in_array("HTML", $minatForm, true) ? "checked" : "" ?> />
+       <label for="minat-html">HTML</label>
+
+      <input type="checkbox" id="minat-css" name="minat[]" value="CSS"
+      <?= in_array("CSS", $minatForm, true) ? "checked" : "" ?> />
+      <label for="minat-css">CSS</label>
         </div> 
  
         <div class="form-group"> 
-          <label for="prodi">Program Studi</label><br /> 
-          <select class="input-form" id="prodi" name="prodi" required> 
-            <option value="">-- Pilih Program Studi --</option> 
-            <option value="SI">Sistem Informasi</option> 
-            <option value="TI">Teknik Informatika</option> 
-          </select> 
-        </div> 
+          <label for="prodi">Program Studi</label><br />
+      <select class="input-form" id="prodi" name="prodi" required>
+        <option value="">-- Pilih Program Studi --</option>
+
+        <option value="SI" <?= ($nilaiForm["prodi"] ?? "") === "SI" ? "selected" : "" ?>>
+          Sistem Informasi
+        </option>
+
+        <option value="TI" <?= ($nilaiForm["prodi"] ?? "") === "TI" ? "selected" : "" ?>>
+          Teknik Informatika
+        </option>
+
+      </select>
+    </div> 
  
         <div class="form-group"> 
           <label for="pesan">Pesan</label><br />
