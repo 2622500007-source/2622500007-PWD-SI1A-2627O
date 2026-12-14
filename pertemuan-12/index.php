@@ -6,6 +6,17 @@ session_start();
 require_once("fungsi.php");
 require_once("koneksi.php");
 
+// F.3: Mengambil pesan dari session.
+$formErrors = $_SESSION["form_errors"] ?? [];
+$statusValidasi = $_SESSION["status_validasi"] ?? "";
+$oldInput = $_SESSION["old_input"] ?? [];
+
+unset(
+    $_SESSION["form_errors"],
+    $_SESSION["status_validasi"],
+    $_SESSION["old_input"]
+);
+
 // P12: Memeriksa metode pengiriman formulir.
 $errors = [];
 
@@ -63,6 +74,18 @@ if (count($minatValid) === 0) {
 
 // Menggabungkan pilihan menjadi satu teks.
 $minatText = implode(", ", $minatValid);
+
+// F.1: Menyimpan input lama jika validasi gagal.
+$oldInput = [
+    "nama" => $nama,
+    "email" => $email,
+    "semester" => $semesterForm,
+    "tanggal" => $tanggal,
+    "jenis_pesan" => $jenisPesan,
+    "minat" => $minatValid,
+    "prodi" => $prodi,
+    "pesan" => $pesan
+];
 
     // Mengubah semester menjadi integer.
     $semesterForm = (int) $semesterForm;
@@ -158,8 +181,28 @@ if (mysqli_stmt_execute($stmt)) {
 
 // E.5: Menutup statement setelah pemeriksaan hasil eksekusi.
 mysqli_stmt_close($stmt);
+
+} else {
+
+    // Menangani kegagalan mysqli_prepare().
+    $_SESSION["form_errors"] = [
+        "Pernyataan SQL gagal disiapkan."
+    ];
+
+    $_SESSION["old_input"] = $oldInput;
+    unset($_SESSION["status_validasi"]);
 }
 }
+// F.2: Menyimpan pesan kesalahan dan old input.
+if (!empty($errors)) {
+    $_SESSION["form_errors"] = $errors;
+    $_SESSION["old_input"] = $oldInput;
+    unset($_SESSION["status_validasi"]);
+}
+
+// F.2: Redirect setelah seluruh proses POST selesai.
+header("Location: index.php#contact");
+exit;
 }
 
 // P11: Mengambil data kontak dari database menggunakan SELECT.
@@ -340,7 +383,25 @@ bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahu
  
     <section id="contact"> 
       <h2>Kontak</h2> 
- 
+
+    <!-- F.3: Menampilkan pesan kesalahan. -->
+<?php if (!empty($formErrors)): ?>
+    <div class="error-message">
+        <ul>
+            <?php foreach ($formErrors as $error): ?>
+                <li><?= bersihkan($error); ?></li>
+            <?php endforeach; ?>
+        </ul>
+    </div>
+<?php endif; ?>
+
+<!-- F.3: Menampilkan pesan keberhasilan. -->
+<?php if ($statusValidasi !== ""): ?>
+    <div class="success-message">
+        <?= bersihkan($statusValidasi); ?>
+    </div>
+<?php endif; ?>
+
       <p> 
         Kunjungi 
         <a target="_blank" href="https://github.com/<?= bersihkan(PROFIL_GITHUB); ?>">profil GitHub 
