@@ -200,3 +200,34 @@ Berdasarkan pemeriksaan kode, penentuan sumber data dan proses pengolahan minat 
  
 [Tidak ada]
 
+## G.3 Penerapan Nilai Awal pada Input dan Textarea 
+ 
+**Elemen formulir yang diperbarui:** 
+ 
+| Elemen   | Sumber nilai             | Pengamanan keluaran | 
+| -------- | ------------------------ | ------------------- | 
+| Nama     | `$nilaiForm["nama"]`     | `bersihkan()`       | 
+| Email    | `$nilaiForm["email"]`    | `bersihkan()`       | 
+| Semester | `$nilaiForm["semester"]` | `bersihkan()`       | 
+| Tanggal  | `$ nilaiForm["tanggal"]`  | `bersihkan()`       | 
+| Pesan    | `$nilaiForm["pesan"]`    | `bersihkan()`       | 
+ 
+**Hasil pemeriksaan kode:** 
+ - Input nama: [Sesuai] 
+ - Input email: [Sesuai] 
+ - Input semester: [Sesuai] 
+ - Input tanggal: [Sesuai] 
+ - Textarea pesan: [Sesuai] 
+ 
+**Catatan hasil pemeriksaan:** 
+ 
+Penerapan nilai awal pada formulir telah dilakukan dengan menggunakan variabel $nilaiForm sebagai sumber data untuk input nama, email, semester, tanggal, dan textarea pesan. Setiap nilai ditampilkan menggunakan fungsi bersihkan() untuk mengamankan keluaran HTML.
+
+Pada elemen input, nilai awal ditampilkan melalui atribut value, sedangkan pada elemen textarea nilai ditampilkan di antara tag pembuka dan penutup. Dengan perubahan ini, formulir dapat menampilkan data lama dari database ketika berada dalam mode edit serta tetap mempertahankan mekanisme old input pada mode tambah.
+ 
+**Status pemeriksaan:** [Sesuai] 
+ 
+**Catatan kendala:** 
+ 
+[Tidak ada] 
+
