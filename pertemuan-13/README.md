@@ -93,3 +93,28 @@ Pengujian tautan Edit berhasil dilakukan pada data kontak yang tersedia. Ketika 
 **Catatan kendala:** 
  
 [Tidak ada] 
+
+## E.4 Pengujian Penerimaan dan Validasi Primary Key melalui GET 
+ 
+**Hasil pengujian:** 
+ 
+| Parameter ID | Kondisi yang Diuji       | Hasil Aktual             | 
+| ------------ | ------------------------ | ------------------------ | 
+| `1`          | Bilangan bulat positif   | [Lolos validasi] | 
+| `abc`        | Bukan bilangan bulat     | [Ditolak]       | 
+| `0`          | Di bawah batas minimal 1 | [Ditolak]       | 
+ 
+**Contoh URL yang diuji:** 
+ - ID valid: `index.php?id=9#contact` 
+ - ID tidak valid: `index.php?id=abc#contact` 
+ - ID tidak valid: `index.php?id=0#contact` 
+ 
+**Catatan hasil pengujian:** 
+ 
+Pengujian penerimaan dan validasi primary key melalui GET berhasil dilakukan. ID berupa bilangan bulat positif lolos validasi dan tidak menampilkan pesan kesalahan. Sementara itu, nilai abc dan 0 ditolak serta menampilkan pesan ID data tidak valid.
+
+**Status pengujian:** [Berhasil] 
+ 
+**Catatan kendala:** 
+ 
+[Tidak ada]

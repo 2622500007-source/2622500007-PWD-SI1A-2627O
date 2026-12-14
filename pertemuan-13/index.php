@@ -244,6 +244,19 @@ if (isset($_GET["id"])) {
         ? trim($_GET["id"])
         : "";
 
+        // E.2: Memvalidasi ID sebagai bilangan bulat positif.
+    $idValid = filter_var(
+        $idInput,
+        FILTER_VALIDATE_INT,
+        ["options" => ["min_range" => 1]]
+    );
+
+    // E.3: Menangani ID tidak valid.
+  if ($idValid === false) {
+    $pesanEdit = "ID data tidak valid.";
+  } else {
+    // Proses pengambilan satu record berdasarkan ID.
+}
 }
 
 // Bagian 2: Operator
@@ -481,7 +494,11 @@ Anda" required></textarea>
         <button type="reset">Batal</button> 
         <p class="form-feedback" data-form-feedback aria-live="polite"></p>
          </form> 
- 
+
+    <?php if (isset($_GET["id"])): ?>
+      <p><?= bersihkan($pesanEdit); ?></p>
+    <?php endif; ?>
+
     <article id="hasilKontak" class="submission-result" aria-live="polite">
     <h3>Data Kontak dari Database</h3>
 
