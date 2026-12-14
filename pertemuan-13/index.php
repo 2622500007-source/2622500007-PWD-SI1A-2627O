@@ -251,11 +251,51 @@ if (isset($_GET["id"])) {
         ["options" => ["min_range" => 1]]
     );
 
-    // E.3: Menangani ID tidak valid.
-  if ($idValid === false) {
+// E.3: Menangani ID tidak valid.
+if ($idValid === false) {
     $pesanEdit = "ID data tidak valid.";
-  } else {
-    // Proses pengambilan satu record berdasarkan ID.
+} else {
+
+    // F.1: Mengambil satu record berdasarkan ID.
+    $sqlEdit = "SELECT * FROM tbl_kontak_2622500007 WHERE id = ?";
+
+    // F.2: Menyiapkan statement SELECT.
+    $stmtEdit = mysqli_prepare($koneksi, $sqlEdit);
+
+    if (!$stmtEdit) {
+        $pesanEdit = "Kueri pengambilan data gagal disiapkan.";
+    } else {
+
+        // F.3: Mengikat parameter ID.
+        mysqli_stmt_bind_param($stmtEdit, "i", $idValid);
+
+        // F.4: Menjalankan kueri dan mengambil hasil record.
+        if (!mysqli_stmt_execute($stmtEdit)) {
+            $pesanEdit = "Kueri pengambilan data gagal dijalankan.";
+        } else {
+
+            $hasilEdit = mysqli_stmt_get_result($stmtEdit);
+
+            // F.5: Memeriksa hasil pengambilan data.
+            if ($hasilEdit === false) {
+                $pesanEdit = "Hasil pengambilan data gagal dibaca.";
+            } else {
+
+                $dataEdit = mysqli_fetch_assoc($hasilEdit);
+
+                if ($dataEdit === null) {
+                    $pesanEdit = "Data dengan ID tersebut tidak ditemukan.";
+                } else {
+                    $pesanEdit = "Data berhasil ditemukan.";
+                }
+
+                mysqli_free_result($hasilEdit);
+            }
+        }
+
+        // F.6: Menutup statement.
+        mysqli_stmt_close($stmtEdit);
+    }
 }
 }
 
